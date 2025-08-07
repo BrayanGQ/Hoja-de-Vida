@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Brayan Alexander Gómez Quex</title>
+    <style>
+        /* Importar fuente moderna */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: none;
+            width: 100%;
+            margin: 0;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 0;
+            min-height: calc(100vh - 40px);
+            overflow: hidden;
+        }
+
+        /* Columna izquierda - Sidebar */
+        .columna-izquierda {
+            background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px 30px;
+            position: relative;
+        }
+
+        .columna-izquierda::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 120px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+        }
+
+        /* Columna derecha */
+        .columna-derecha {
+            padding: 40px;
+            background: #ffffff;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        .foto-perfil {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 4px solid rgba(255,255,255,0.3);
+            margin-bottom: 20px;
+            object-fit: cover;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .foto-perfil:hover {
+            transform: scale(1.05);
+        }
+
+        .nombre {
+            font-size: 1.6em;
+            color: #ffffff;
+            margin-bottom: 8px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .titulo {
+            font-size: 0.95em;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .contacto {
+            font-size: 0.85em;
+            color: rgba(255,255,255,0.8);
+            line-height: 1.8;
+        }
+
+        .contacto p {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Secciones del sidebar */
+        .seccion {
+            margin-bottom: 30px;
+        }
+
+        .seccion h2 {
+            font-size: 1.1em;
+            color: #ffffff;
+            margin-bottom: 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .seccion h2::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: #3498db;
+        }
+
+        /* Video con diseño moderno */
+        .video-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .video-placeholder {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 8px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .video-placeholder:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-2px);
+        }
+
+        .play-icon {
+            font-size: 24px;
+            color: #ff0000;
+            margin-bottom: 10px;
+        }
+
+        .video-placeholder h3 {
+            color: #ffffff;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+            font-weight: 500;
+        }
+
+        .video-placeholder p {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.8em;
+        }
+
+        /* YouTube iframe styles */
+        .youtube-video {
+            width: 100%;
+            height: 200px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .video-active {
+            padding: 10px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+        }
+
+        /* Información adicional con estilo moderno */
+        .info-content {
+            font-size: 0.85em;
+            color: rgba(255,255,255,0.9);
+            line-height: 1.6;
+        }
+
+        .info-content p {
+            margin-bottom: 4px;
+        }
+
+        .info-content strong {
+            color: #3498db;
+            font-weight: 600;
+        }
+
+        /* Secciones principales */
+        .seccion-principal {
+            margin-bottom: 40px;
+        }
+
+        .seccion-principal h2 {
+            font-size: 1.8em;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .seccion-principal h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+        }
+
+        /* Proyectos mejorados */
+        .proyecto {
+            background: #ffffff;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            border: 1px solid #e8f0fe;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .proyecto::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #3498db, #2ecc71);
+        }
+
+        .proyecto:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border-color: #3498db;
+        }
+
+        .proyecto h3 {
+            color: #2c3e50;
+            margin-bottom: 12px;
+            font-size: 1.2em;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tecnologias {
+            margin-bottom: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tech-tag {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            font-weight: 500;
+            display: inline-block;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 2px 4px rgba(52, 152, 219, 0.3);
+        }
+
+        .descripcion {
+            color: #555;
+            margin-bottom: 8px;
+            text-align: justify;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+
+        /* Artículos mejorados */
+        .articulos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .articulo {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #e8f0fe;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .articulo::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #e74c3c, #f39c12);
+            border-radius: 12px 12px 0 0;
+        }
+
+        .articulo:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .articulo h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1em;
+            font-weight: 600;
+        }
+
+        .articulo a {
+            color: #2c3e50;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .articulo a:hover {
+            color: #3498db;
+        }
+
+        .articulo p {
+            color: #666;
+            font-size: 0.85em;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .fuente {
+            color: #3498db;
+            font-size: 0.75em;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Scrollbar personalizado */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #3498db;
+            border-radius: 3px;
+        }
+
+        /* Responsive mejorado */
+        @media (max-width: 1200px) {
+            .container {
+                grid-template-columns: 350px 1fr;
+            }
+        }
+        
+        @media (max-width: 900px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                grid-template-columns: 1fr;
+                border-radius: 8px;
+            }
+            
+            .columna-izquierda {
+                border-radius: 8px 8px 0 0;
+            }
+            
+            .columna-derecha {
+                padding: 30px 25px;
+            }
+            
+            .articulos-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 5px;
+            }
+            
+            .columna-izquierda {
+                padding: 30px 20px;
+            }
+            
+            .nombre {
+                font-size: 1.4em;
+            }
+            
+            .foto-perfil {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .seccion-principal h2 {
+                font-size: 1.5em;
+            }
+        }
+
+        /* Animaciones sutiles */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .proyecto, .articulo {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .proyecto:nth-child(2) { animation-delay: 0.1s; }
+        .proyecto:nth-child(3) { animation-delay: 0.2s; }
+        .proyecto:nth-child(4) { animation-delay: 0.3s; }
+
+        /* Efectos adicionales */
+        .container {
+            animation: fadeInUp 0.8s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- COLUMNA IZQUIERDA -->
+        <div class="columna-izquierda">
+            <!-- 1. FOTOGRAFÍA -->
+            <header class="header">
+                <img src="foto_pagina.JPG" alt="Foto de Brayan Gómez" class="foto-perfil">
+                <h1 class="nombre">Brayan Alexander Gómez Quex</h1>
+                <p class="titulo">Estudiante de Ingeniería en Sistemas</p>
+                <div class="contacto">
+                    <p>📧 bgomezq1@miumg.edu.gt</p>
+                    <p>📱 +502 4881-6146</p>
+                    <p>🎓 Universidad Mariano Gálvez</p>
+                    <p>📍 Ciudad de Guatemala</p>
+                </div>
+            </header>
+
+            <!-- 2. VIDEO MOTIVACIONAL -->
+            <section class="seccion">
+                <h2>Video Motivacional</h2>
+                <div class="video-container">
+                    <div class="video-placeholder" onclick="mostrarVideo()" id="videoPlaceholder">
+                        <div class="play-icon">▶️</div>
+                        <h3>VIDEO MOTIVACIONAL</h3>
+                        <p>El futuro lo escribimos con código</p>
+                        <small>Video de YouTube</small>
+                    </div>
+                </div>
+            </section>
+
+            <!-- INFORMACIÓN ADICIONAL -->
+            <section class="seccion">
+                <h2>Habilidades</h2>
+                <div class="info-content">
+                    <p><strong>Lenguajes:</strong></p>
+                    <p>• Java, C#, Python, JavaScript</p>
+                    <p>• HTML5/CSS3, C++</p>
+                    <br>
+                    <p><strong>Tecnologías:</strong></p>
+                    <p>• Arduino UNO, MySQL, Bluetooth</p>
+                    <p>• Canvas API, Android Studio</p>
+                    <br>
+                    <p><strong>Herramientas:</strong></p>
+                    <p>• Visual Studio 2022, NetBeans IDE</p>
+                    <p>• Git, Arduino IDE</p>
+                </div>
+            </section>
+
+            <section class="seccion">
+                <h2>Educación</h2>
+                <div class="info-content">
+                    <p><strong>Ingeniería en Sistemas</strong></p>
+                    <p>Universidad Mariano Gálvez</p>
+                    <p>2021 - Presente</p>
+                    <br>
+                    <p><strong>Bachillerato</strong></p>
+                    <p>Ciencias y Letras con Orientación en Computación</p>
+                    <p>2018 - 2020</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- COLUMNA DERECHA -->
+        <div class="columna-derecha">
+            <!-- 3. EXPERIENCIA Y PROYECTOS DE PROGRAMACIÓN -->
+            <section class="seccion-principal">
+                <h2>Proyectos de Programación</h2>
+                
+                <div class="proyecto">
+                    <h3>🤖 Rover Controlado por Compilador Web</h3>
+                    <div class="tecnologias">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">HTML/CSS</span>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">Arduino UNO</span>
+                        <span class="tech-tag">Bluetooth</span>
+                        <span class="tech-tag">MySQL</span>
+                    </div>
+                    <p class="descripcion">
+                        Carrito controlado por comandos Bluetooth analizados mediante un compilador con analizador léxico-sintáctico. 
+                        Incluye plataforma web con inicio de sesión, creación de usuarios, coreografías programables, dashboard de sesiones, 
+                        roles de administrador y jugador. Integra hardware (Arduino UNO + módulo Bluetooth) con software web completo.
+                    </p>
+                </div>
+
+                <div class="proyecto">
+                    <h3>🏦 Sistema Bancario UMG Completo</h3>
+                    <div class="tecnologias">
+                        <span class="tech-tag">Java</span>
+                        <span class="tech-tag">NetBeans IDE</span>
+                        <span class="tech-tag">Android Studio</span>
+                        <span class="tech-tag">MySQL</span>
+                    </div>
+                    <p class="descripcion">
+                        Sistema bancario integral con manejo de cuentas de ahorro y monetarias. Genera tarjetas de crédito personalizadas 
+                        con foto del usuario, código QR y firma virtual. Incluye aplicación móvil del banco. 
+                        Simula funcionamiento de banco real con todas las operaciones bancarias estándar.
+                    </p>
+                </div>
+
+                <div class="proyecto">
+                    <h3>⚙️ Simulador de Administrador de Procesos y Memoria</h3>
+                    <div class="tecnologias">
+                        <span class="tech-tag">C#</span>
+                        <span class="tech-tag">Visual Studio 2022</span>
+                        <span class="tech-tag">Sistemas Operativos</span>
+                    </div>
+                    <p class="descripcion">
+                        Simulador completo de administración de procesos y memoria de un sistema operativo. 
+                        Incluye configuración de cores, gestión de memoria, colas de procesos (principal y alta prioridad), 
+                        lista circular de cores, tabla de casillas de memoria y ventanas de resumen con estadísticas detalladas 
+                        del estado de procesadores, memoria y procesos al finalizar los ciclos de reloj.
+                    </p>
+                </div>
+            </section>
+
+            <!-- 4. ENLACES A ARTÍCULOS DE PROGRAMACIÓN INTERESANTES -->
+            <section class="seccion-principal">
+                <h2>Artículos de Programación Recomendados</h2>
+                
+                <div class="articulos-grid">
+                    <div class="articulo">
+                        <h3><a href="https://developer.mozilla.org/es/docs/Web/JavaScript/Guide" target="_blank">
+                            Guía Completa de JavaScript
+                        </a></h3>
+                        <p>La documentación más completa para aprender JavaScript desde cero hasta nivel avanzado.</p>
+                        <p class="fuente">Mozilla Developer Network</p>
+                    </div>
+
+                    <div class="articulo">
+                        <h3><a href="https://www.freecodecamp.org/news/learn-java-object-oriented-programming/" target="_blank">
+                            Programación Orientada a Objetos en Java
+                        </a></h3>
+                        <p>Conceptos fundamentales de POO en Java con ejemplos prácticos para estudiantes.</p>
+                        <p class="fuente">FreeCodeCamp</p>
+                    </div>
+
+                    <div class="articulo">
+                        <h3><a href="https://www.arduino.cc/en/Tutorial/HomePage" target="_blank">
+                            Tutoriales Oficiales de Arduino
+                        </a></h3>
+                        <p>Tutoriales completos para aprender Arduino desde lo básico hasta proyectos avanzados.</p>
+                        <p class="fuente">Arduino.cc</p>
+                    </div>
+
+                    <div class="articulo">
+                        <h3><a href="https://github.com/jwasham/coding-interview-university" target="_blank">
+                            Universidad de Entrevistas de Programación
+                        </a></h3>
+                        <p>Guía completa para prepararse para entrevistas técnicas y algoritmos.</p>
+                        <p class="fuente">GitHub - John Washam</p>
+                    </div>
+
+                    <div class="articulo">
+                        <h3><a href="https://www.geeksforgeeks.org/data-structures/" target="_blank">
+                            Estructuras de Datos Explicadas
+                        </a></h3>
+                        <p>Explicaciones claras y ejemplos de todas las estructuras de datos fundamentales.</p>
+                        <p class="fuente">GeeksforGeeks</p>
+                    </div>
+
+                    <div class="articulo">
+                        <h3><a href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/" target="_blank">
+                            Guía Completa de CSS Flexbox
+                        </a></h3>
+                        <p>Tutorial visual para crear layouts modernos y responsivos con Flexbox.</p>
+                        <p class="fuente">CSS-Tricks</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        function mostrarVideo() {
+            const videoContainer = document.getElementById('videoPlaceholder');
+            
+            // Video específico que quieres usar
+            const videoId = 'BkZrWNTwNCk'; // ID del video que proporcionaste
+            
+            // Intentar cargar el video de YouTube
+            const iframeHTML = `
+                <div class="video-active">
+                    <iframe 
+                        class="youtube-video"
+                        src="https://www.youtube.com/embed/${videoId}?autoplay=0&rel=0" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen
+                        onerror="mostrarAlternativa()">
+                    </iframe>
+                    <div style="margin-top: 10px; text-align: center;">
+                        <p style="color: rgba(255,255,255,0.9); font-size: 0.85em; margin: 5px 0;">
+                            💻 Motivación para Programadores
+                        </p>
+                        <a href="https://www.youtube.com/watch?v=${videoId}" 
+                           target="_blank" 
+                           style="
+                            display: inline-block;
+                            background: rgba(255,255,255,0.2);
+                            color: white;
+                            border: 1px solid rgba(255,255,255,0.3);
+                            padding: 8px 15px;
+                            border-radius: 5px;
+                            text-decoration: none;
+                            font-size: 0.8em;
+                            transition: all 0.3s;
+                            margin-top: 5px;
+                        " onmouseover="this.style.background='rgba(255,255,255,0.3)'" 
+                           onmouseout="this.style.background='rgba(255,255,255,0.2)'">
+                            🔗 Ver en YouTube (nueva pestaña)
+                        </a>
+                    </div>
+                </div>
+            `;
+            
+            videoContainer.innerHTML = iframeHTML;
+            videoContainer.style.padding = '0';
+            videoContainer.style.background = 'transparent';
+            videoContainer.style.border = 'none';
+            videoContainer.style.cursor = 'default';
+            
+            // Verificar si el iframe se carga correctamente
+            setTimeout(() => {
+                const iframe = videoContainer.querySelector('iframe');
+                if (iframe) {
+                    iframe.addEventListener('error', mostrarAlternativa);
+                }
+            }, 100);
+            
+            console.log('Intentando cargar video de YouTube...');
+        }
+        
+        function mostrarAlternativa() {
+            const videoContainer = document.getElementById('videoPlaceholder');
+            
+            // Si YouTube está bloqueado, mostrar alternativa con link directo
+            const alternativaHTML = `
+                <div class="video-active" style="
+                    background: rgba(255,255,255,0.1);
+                    border: 1px solid rgba(255,255,255,0.2);
+                    border-radius: 8px;
+                    padding: 20px;
+                    text-align: center;
+                ">
+                    <div style="font-size: 48px; margin-bottom: 15px;">🎬</div>
+                    <h3 style="color: #ffffff; margin-bottom: 10px; font-size: 1em;">
+                        Video Motivacional
+                    </h3>
+                    <p style="color: rgba(255,255,255,0.8); font-size: 0.85em; margin-bottom: 15px;">
+                        "El código es poesía en movimiento"
+                    </p>
+                    <div style="
+                        background: rgba(0,0,0,0.3);
+                        border-radius: 5px;
+                        padding: 15px;
+                        margin-bottom: 15px;
+                    ">
+                        <p style="color: rgba(255,255,255,0.9); font-size: 0.8em; line-height: 1.6;">
+                            <strong>🚀 Mi motivación:</strong><br>
+                            Como estudiante de Ingeniería en Sistemas, 
+                            mi pasión es crear soluciones innovadoras a través del código. 
+                            Cada proyecto es una oportunidad de aprender y crecer.
+                        </p>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=BkZrWNTwNCk" 
+                       target="_blank" 
+                       style="
+                        display: inline-block;
+                        background: linear-gradient(135deg, #ff0000, #cc0000);
+                        color: white;
+                        padding: 10px 20px;
+                        border-radius: 5px;
+                        text-decoration: none;
+                        font-size: 0.9em;
+                        transition: all 0.3s;
+                        box-shadow: 0 4px 12px rgba(255,0,0,0.3);
+                    " onmouseover="this.style.transform='scale(1.05)'" 
+                       onmouseout="this.style.transform='scale(1)'">
+                        ▶️ Ver Video en YouTube
+                    </a>
+                    <p style="color: rgba(255,255,255,0.6); font-size: 0.7em; margin-top: 10px;">
+                        (Se abrirá en una nueva pestaña)
+                    </p>
+                </div>
+            `;
+            
+            videoContainer.innerHTML = alternativaHTML;
+            console.log('Mostrando alternativa - YouTube puede estar bloqueado');
+        }
+        
+        // Animación de entrada para elementos
+        window.addEventListener('load', () => {
+            const proyectos = document.querySelectorAll('.proyecto');
+            const articulos = document.querySelectorAll('.articulo');
+            
+            proyectos.forEach((proyecto, index) => {
+                setTimeout(() => {
+                    proyecto.style.opacity = '1';
+                    proyecto.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+            
+            articulos.forEach((articulo, index) => {
+                setTimeout(() => {
+                    articulo.style.opacity = '1';
+                    articulo.style.transform = 'translateY(0)';
+                }, 500 + index * 100);
+            });
+        });
+        
+        console.log('CV de Brayan Alexander Gómez Quex cargado correctamente ✨');
+        console.log('Video de YouTube integrado - No requiere archivo local');
+    </script>
+</body>
+</html>
